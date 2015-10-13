@@ -3,6 +3,9 @@ A `FetchedDataSource` is a simple implementation of an `NSFetchedResultsControll
 `FetchedDataSource` conforms to [[SectionOffsetting]], so it's a great way to add some dynamic content to a storyboard-based `UITableViewController` by using [[CompoundDataSource]].
 
 ```swift
+import CoreData
+import JeSuis
+import UIKit
 
 class MyTableViewController: UITableViewController {
 
