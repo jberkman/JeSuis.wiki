@@ -6,7 +6,7 @@ A `FetchedDataSource` is a simple implementation of an `NSFetchedResultsControll
 
 class MyTableViewController: UITableViewController {
 
-  private class DataSource: FetchedDataSource<Banana, UITableViewCell> {
+  private class DataSource: [[FetchedDataSource]]<Banana, UITableViewCell> {
 
     override init(sectionOffset: Int = 0) {
       super.init(sectionOffset: sectionOffset)
