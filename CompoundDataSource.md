@@ -3,6 +3,9 @@ A `CompoundDataSource` lets you build data sources from multiple data sources. T
 Using a `CompoundDataSource` is simple:
 
 ```swift
+import JeSuis
+import UIKit
+
 class MyTableViewController: UITableViewController {
 
   private lazy dataSource: CompoundDataSource = CompoundDataSource(dataSource: self)
