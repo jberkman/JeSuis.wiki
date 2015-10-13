@@ -1,6 +1,9 @@
 A `StaticDataSource` lets you build simple, static table views. It works well as the root for a [[CompoundDataSource]], but supports [[SectionOffsetting]] so it can be used inside a `CompoundDataSource` as well.
 
 ```swift
+import JeSuis
+import UIKit
+
 class MyTableViewController: UITableViewController {
 
   private lazy var dataSource: StaticDataSource([
