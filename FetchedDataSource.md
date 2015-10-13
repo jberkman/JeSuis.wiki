@@ -8,12 +8,6 @@ class MyTableViewController: UITableViewController {
 
   private class DataSource: FetchedDataSource<Banana, UITableViewCell> {
 
-    override init(sectionOffset: Int = 0) {
-      super.init(sectionOffset: sectionOffset)
-      reuseIdentifier = "BananaCell"
-      fetchRequest.sortDescriptors = [NSSortDescriptor(key: "price", ascending: true)]
-    }
-
     override func configureCell(cell: UITableViewCell, forElement banana: Banana) {
       cell.detailTextLabel?.text = banana.displayPrice
     }
@@ -22,9 +16,25 @@ class MyTableViewController: UITableViewController {
 
   private lazy var dataSource = DataSource()
 
+  var managedObjectContext: NSManagedObjectContext? {
+    didSet {
+      dataSource.managedObjectContext = managedObjectContext
+      guard isViewLoaded() else { return }
+      dataSource.reloadData()
+    }
+  }
+
   override func viewDidLoad() {
     super.viewDidLoad()
+    dataSource.reuseIdentifier = "BananaCell"
+    dataSource.fetchRequest.sortDescriptors = [NSSortDescriptor(key: "price", ascending: true)]
     tableView.dataSource = dataSource
+  }
+
+  override func viewWillAppear(animated: Bool) {
+    super.viewWillAppear(animated)
+    guard dataSource.fetchedResultsController == nil else { return }
+    dataSource.reloadData()
   }
 
 }
